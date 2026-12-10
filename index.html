@@ -27,18 +27,55 @@ footer{text-align:center;padding:28px 0 38px;color:#9c9498;font:11px Arial,sans-
 @media(max-width:700px){.hero{grid-template-columns:1fr}.profile{min-height:220px}.links{grid-template-columns:repeat(2,1fr)}.top{font-size:10px}}
 @media(max-width:420px){.tools{grid-template-columns:1fr}.social{padding:10px}.ico{width:38px;height:38px}.card{border-radius:20px}section{padding:17px}.termout{height:135px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}body:after{display:none}}
-</style>
+
+/* LUXURY EDITION */
+:root{--bg:#090909;--card:rgba(22,21,20,.82);--line:rgba(220,198,159,.20);--fg:#f4efe6;--muted:#b8ad9b;--accent:#c8a978}
+body{background:radial-gradient(ellipse at 50% -10%,#332a1e 0,transparent 42%),linear-gradient(145deg,#080808,#11100e 60%,#090909);font-family:Georgia,'Times New Roman',serif}
+body:before{opacity:.035;background-size:36px 36px}body:after{background:radial-gradient(260px circle at var(--mx) var(--my),rgba(214,183,128,.09),transparent 72%)}
+.card{background:rgba(19,18,16,.76);border-color:rgba(202,174,126,.19);box-shadow:0 22px 70px #0009, inset 0 1px #ffffff09;backdrop-filter:blur(22px)}
+.chip,.social,.tool{border-color:rgba(202,174,126,.22)}.eyebrow,.count{color:#c9ad7e}h1{letter-spacing:-2.8px}.glitch{animation:none;text-shadow:none}.glitch:before,.glitch:after{display:none}
+.avatar{background:linear-gradient(145deg,#e2d2b5,#8c7556);color:#211a11;box-shadow:0 15px 40px #c6a36a25,inset 1px 1px 5px #fff8}
+.ico{background:linear-gradient(145deg,#e8dcc8,#a68b63);color:#1c1710;box-shadow:5px 7px 16px #0009,inset 1px 1px 3px #fff9}
+.social:hover{border-color:#c9ad7e88;box-shadow:0 12px 28px #0008,0 0 20px #c9ad7e16}
+.btn{background:linear-gradient(135deg,#e5d5b9,#b69768);color:#1c1710;border-color:#c8a978}.btn.ghost{background:transparent;color:var(--fg)}
+.float{color:#d7bd91}.particle{background:#d8bd8c;box-shadow:0 0 9px 2px #d8bd8c88}
+.luxury-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.luxury-tile{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#ffffff05;min-width:0}
+.luxury-tile img{display:block;width:100%;height:140px;object-fit:cover;filter:saturate(.72) brightness(.82);transition:transform .5s,filter .5s}
+.luxury-tile:hover img{transform:scale(1.045);filter:saturate(.95) brightness(1)}
+.luxury-tile figcaption{padding:10px 12px;font:11px Arial,sans-serif;color:#d6c9b5;letter-spacing:.4px}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feature-panel{padding:17px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#ffffff08,#ffffff02)}
+.feature-panel h3{font:11px Arial,sans-serif;color:#c9ad7e;letter-spacing:1.5px;font-weight:400;margin:0 0 12px}
+.quote-text{font-size:clamp(19px,3vw,27px);line-height:1.45;color:#eee4d3}
+.quote-author{font:10px Arial,sans-serif;color:var(--muted);letter-spacing:1.5px;margin-top:12px}
+.music-controls{display:flex;align-items:center;gap:12px}.music-disc{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:1px solid #c8a97866;color:#d7bd91;background:radial-gradient(circle,#4b3a24,#14110d 70%);font-size:22px}
+.music-disc.playing{animation:spin 8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.music-meta{flex:1;min-width:0}.music-meta b{font:13px Arial,sans-serif}.music-meta small{display:block;color:var(--muted);font:10px Arial,sans-serif;margin-top:5px}
+.countdown{display:flex;gap:8px;flex-wrap:wrap}.time-unit{flex:1;min-width:62px;text-align:center;padding:12px 6px;border:1px solid var(--line);border-radius:13px;background:#ffffff05}.time-unit b{display:block;font:24px Arial,sans-serif;color:#e5d2ad}.time-unit small{font:9px Arial,sans-serif;color:var(--muted);letter-spacing:1px}
+.chatbox{height:190px;overflow:auto;padding:12px;background:#090908;border:1px solid #c8a97830;border-radius:13px;font:12px/1.6 Arial,sans-serif}
+.chatline{margin:0 0 10px;max-width:90%;padding:9px 11px;border-radius:12px;background:#ffffff0b;color:#e7dfd2}.chatline.user{margin-left:auto;background:#c8a97822;color:#f0dfc0}
+.chatform{display:flex;gap:7px;margin-top:9px}.chatform input{flex:1;min-width:0;background:#ffffff08;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--fg);outline:none}
+.palette{position:fixed;inset:0;z-index:50;background:#000b;display:none;place-items:start center;padding:12vh 16px 20px}.palette.open{display:grid}.palette-box{width:min(540px,100%);padding:14px;border:1px solid #c8a97866;border-radius:18px;background:#171512;box-shadow:0 30px 100px #000}.palette input{width:100%;padding:13px;background:#ffffff0a;border:1px solid var(--line);border-radius:11px;color:white;outline:none}.palette-list{display:grid;gap:6px;margin-top:10px}.palette-list button{text-align:left;padding:11px;border:0;border-radius:9px;background:transparent;color:#eee4d3;cursor:pointer}.palette-list button:hover{background:#c8a97820}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.65}
+.profile{transform-style:preserve-3d;transition:transform .18s ease-out;will-change:transform}.profile .avatar{transform:translateZ(22px) rotate(-5deg)}
+#welcome{background:radial-gradient(circle at 50% 40%,#352b1d,#080808 68%)}.welcomeBox .mark{color:#d7bd91}
+@media(max-width:700px){.luxury-grid{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:1fr}.luxury-tile img{height:125px}}
+@media(max-width:420px){.luxury-grid{gap:8px}.luxury-tile img{height:110px}}
+</style></style>
 </head>
 <body>
 <div class="welcome" id="welcome" role="dialog" aria-label="Lời chào"><div class="welcomeBox"><div class="mark">✧ ♡ ✧</div><div class="eyebrow">MỘT GÓC NHỎ CỦA XUÂN DUY</div><h2>Chào mừng bạn!</h2><p>Cảm ơn bạn đã ghé thăm. Cùng khám phá một chút nhé.</p><button class="btn" id="enterBtn">Khám phá ngay</button></div></div>
 <span class="float f1">✧</span><span class="float f2">♡</span><span class="float f3">✦</span>
-<main class="wrap">
-<header class="top"><span class="chip">TRANG CÁ NHÂN</span><span id="dateNow">XUÂN DUY</span></header>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Bảng lệnh nhanh"><div class="palette-box"><div class="muted" style="margin:2px 0 10px">COMMAND PALETTE · ESC ĐỂ ĐÓNG</div><input id="paletteSearch" placeholder="Tìm mục hoặc hành động..." autocomplete="off"><div class="palette-list" id="paletteList"></div></div></div>
+<main class="wrap"><main class="wrap">
+<header class="top" id="top"><header class="top"><span class="chip">TRANG CÁ NHÂN</span><span id="dateNow">XUÂN DUY</span></header>
 <div class="hero">
 <section class="card intro"><div class="eyebrow">CHÀO MỪNG BẠN ĐẾN VỚI</div><h1><span class="glitch" data-text="My Profire">My Profire</span><span style="color:#ead9e2">.</span></h1><div class="handle">@duy</div><p class="desc">Chào mừng bạn đến với trang cá nhân của Xuân Duy.</p><div class="status"><span class="dot"></span><span id="greeting">Rất vui vì bạn đã ghé thăm!</span></div></section>
 <aside class="card profile"><div class="avatar" aria-label="Ảnh đại diện">✿</div><div><div class="muted">GIỜ HIỆN TẠI</div><div class="clock" id="clock">--:--:--</div><div class="muted" id="dateText"></div></div><div style="font-size:18px;line-height:1.5">Góc nhỏ của Xuân Duy <span style="color:#ead9e2">♡</span></div></aside>
 </div>
-<section class="card" id="social"><div class="head"><h2>Kết nối với mình</h2><span class="count">MẠNG XÃ HỘI · 07</span></div><div class="links">
+<section class="card" id="social"><section class="card" id="social"><div class="head"><h2>Kết nối với mình</h2><span class="count">MẠNG XÃ HỘI · 07</span></div><div class="links">
 <a class="social" href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/></svg></span><span><b>Facebook</b><small>Kết nối</small></span></a>
 <a class="social" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2 1.4 3.2 3.4 3.4v3.2a8 8 0 0 1-3.4-1v6.8a6.4 6.4 0 1 1-6.4-6.4c.4 0 .8 0 1.2.1v3.4a3.2 3.2 0 1 0 2 3V3z"/></svg></span><span><b>TikTok</b><small>Video</small></span></a>
 <a class="social" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2.5h9A5 5 0 0 1 21.5 7v10a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5V7a4.5 4.5 0 0 1 5-4.5zm0 2A2.5 2.5 0 0 0 5 7v10a3 3 0 0 0 2.5 3h9a3 3 0 0 0 3-3V7a3 3 0 0 0-3-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zm5.3-3.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></span><span><b>Instagram</b><small>Hình ảnh</small></span></a>
@@ -51,8 +88,59 @@ footer{text-align:center;padding:28px 0 38px;color:#9c9498;font:11px Arial,sans-
 <section class="card"><div class="head"><h2>Thời tiết</h2><span class="count">THEO VỊ TRÍ CỦA BẠN</span></div><div class="tools"><div class="tool"><h3>THỜI TIẾT HIỆN TẠI</h3><div id="weather" style="font-size:21px">Chưa cập nhật</div><p class="muted" id="weatherNote">Cấp quyền vị trí để xem thời tiết tại nơi bạn đang ở.</p><button class="btn ghost" id="weatherBtn">Xem thời tiết</button></div><div class="tool"><h3>LỜI CHÀO</h3><div id="hello" style="font-size:19px">Chào bạn!</div><p class="muted">Cảm ơn bạn đã ghé thăm trang cá nhân của mình.</p></div></div></section>
 <section class="card"><div class="head"><h2>Mã QR trang cá nhân</h2><span class="count">QUÉT ĐỂ TRUY CẬP</span></div><div class="qrrow"><img id="qr" alt="Mã QR trang cá nhân"><div><p class="muted">Quét mã để mở trang Bio này trên thiết bị khác.</p><button class="btn" id="copyUrl">Sao chép liên kết</button></div></div></section>
 <section class="card"><div class="head"><h2>Góc tương tác</h2><span class="count">CẢM ƠN BẠN ĐÃ GHÉ THĂM</span></div><div class="tools"><div class="tool"><h3>LƯỢT GHÉ TRÊN THIẾT BỊ NÀY</h3><div class="counter" id="visitCount">1</div><p class="muted">Bộ đếm lưu trên trình duyệt hiện tại, không phải tổng lượt xem toàn cầu.</p></div><div class="tool"><h3>GỬI MỘT TRÁI TIM</h3><div style="font-size:18px">Thả chút yêu thương vào trang này <button class="btn heartbtn" id="heartBtn" aria-label="Thả trái tim">♡ Gửi tim</button></div><p class="muted">Thử nhấn nút hoặc nhấn phím H.</p></div></div></section>
-<footer>THIẾT KẾ DÀNH RIÊNG CHO XUÂN DUY · © <span id="year"></span></footer>
+
+<section class="card" id="album"><div class="head"><h2>Album cá nhân</h2><span class="count">MỘT VÀI KHOẢNH KHẮC</span></div>
+<div class="luxury-grid">
+<figure class="luxury-tile"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700&auto=format&fit=crop&q=80" alt="Phong cảnh núi và hồ" loading="lazy"><figcaption>Quiet moments · 01</figcaption></figure>
+<figure class="luxury-tile"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700&auto=format&fit=crop&q=80" alt="Ánh nắng bình minh" loading="lazy"><figcaption>Golden hour · 02</figcaption></figure>
+<figure class="luxury-tile"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=700&auto=format&fit=crop&q=80" alt="Sóng biển" loading="lazy"><figcaption>Blue silence · 03</figcaption></figure>
+<figure class="luxury-tile"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=700&auto=format&fit=crop&q=80" alt="Bầu trời đầy sao" loading="lazy"><figcaption>After dark · 04</figcaption></figure>
+</div><p class="muted" style="margin:12px 0 0">Ảnh mẫu để trang trí — bạn có thể thay bằng ảnh của mình trong index.html.</p></section>
+<section class="card" id="music"><div class="head"><h2>Không gian của Duy</h2><span class="count">ÂM THANH · THỜI GIAN · CẢM HỨNG</span></div>
+<div class="feature-grid">
+<div class="feature-panel"><h3>MINI MUSIC PLAYER</h3><div class="music-controls"><div class="music-disc" id="musicDisc">♫</div><div class="music-meta"><b>Midnight in Gold</b><small>Original ambient tones · tạo trực tiếp trên trình duyệt</small></div><button class="btn" id="musicToggle">Phát nhạc</button></div><p class="muted" id="musicStatus" style="margin:10px 0 0">Nhấn phát để nghe giai điệu ambient tổng hợp.</p></div>
+<div class="feature-panel"><h3>ĐẾM NGƯỢC</h3><div class="countdown" id="countdown"><div class="time-unit"><b>--</b><small>NGÀY</small></div><div class="time-unit"><b>--</b><small>GIỜ</small></div><div class="time-unit"><b>--</b><small>PHÚT</small></div><div class="time-unit"><b>--</b><small>GIÂY</small></div></div><label class="muted" for="countdownDate">Ngày mục tiêu</label><input id="countdownDate" type="date" value="2027-01-01" style="display:block;margin-top:6px;background:#ffffff08;border:1px solid var(--line);border-radius:9px;color:var(--fg);padding:8px"></div>
+</div></section>
+<section class="card" id="quote"><div class="head"><h2>Một chút cảm hứng</h2><span class="count">QUOTE MỖI NGÀY</span></div><div class="quote-text" id="dailyQuote">“Sự tinh tế nằm trong những điều giản dị.”</div><div class="quote-author" id="quoteAuthor">— DAILY NOTE</div></section>
+<section class="card" id="chatbot"><div class="head"><h2>Trò chuyện cùng Duy</h2><span class="count">CHATBOT MINI</span></div><div class="chatbox" id="chatbox" aria-live="polite"><div class="chatline">Xin chào! Mình là trợ lý mini của trang Bio. Bạn có thể hỏi về Duy, mạng xã hội hoặc các mục trên website nhé.</div></div><form class="chatform" id="chatform"><input id="chatInput" maxlength="180" placeholder="Nhập tin nhắn..." autocomplete="off" aria-label="Tin nhắn cho chatbot"><button class="btn" type="submit">Gửi</button></form><p class="muted" style="margin:8px 0 0">Chatbot chạy cục bộ bằng câu trả lời định sẵn, không gửi tin nhắn đến máy chủ.</p></section>
+<footer>THIẾT KẾ DÀNH RIÊNG<footer>THIẾT KẾ DÀNH RIÊNG CHO XUÂN DUY · © <span id="year"></span></footer>
 </main>
+<script>
+
+/* Luxury interactions */
+const paletteItems=[['Đầu trang','#top'],['Mạng xã hội','#social'],['Album ảnh','#album'],['Terminal','#terminal'],['Music Player','#music'],['Quote mỗi ngày','#quote'],['Chatbot Duy','#chatbot'],['Đồng hồ đếm ngược','#countdownSection'],['Mã QR','#qrSection']];
+function openPalette(){const p=document.getElementById('palette');p.classList.add('open');const i=document.getElementById('paletteSearch');i.value='';renderPalette('');i.focus()}
+function closePalette(){document.getElementById('palette').classList.remove('open')}
+function renderPalette(q){const list=document.getElementById('paletteList');list.replaceChildren();paletteItems.filter(x=>x[0].toLowerCase().includes(q.toLowerCase())).forEach(([name,selector])=>{const b=document.createElement('button');b.textContent='↗  '+name;b.onclick=()=>{closePalette();document.querySelector(selector)?.scrollIntoView({behavior:'smooth',block:'start'})};list.appendChild(b)})}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette()}if(e.key==='Escape')closePalette()});
+document.getElementById('palette').addEventListener('click',e=>{if(e.target.id==='palette')closePalette()});
+document.getElementById('paletteSearch').addEventListener('input',e=>renderPalette(e.target.value));
+renderPalette('');
+/* Anchor IDs for quick navigation */
+document.querySelector('.top').id='top';
+const allSections=[...document.querySelectorAll('main.wrap > section')];
+const titles=['social','terminal','weather','qrSection','visits','album','music','quote','chatbot','countdownSection'];
+allSections.forEach((el,i)=>{if(titles[i])el.id=titles[i]});
+/* Daily quote: stable per local calendar day */
+const quotes=[['Sự tinh tế nằm trong những điều giản dị.','DAILY NOTE'],['Đi chậm một chút, nhưng luôn tiến về phía trước.','A QUIET REMINDER'],['Hãy để sự kiên trì tạo nên khác biệt.','DAILY NOTE'],['Những điều tốt đẹp cần thời gian để nở hoa.','A QUIET REMINDER'],['Tập trung vào hành trình, không chỉ đích đến.','DAILY NOTE'],['Một tâm trí bình yên cũng là một thành tựu.','A QUIET REMINDER'],['Luôn tò mò, luôn học hỏi, luôn tử tế.','DAILY NOTE']];
+const today=new Date();const dayKey=Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000);const quote=quotes[((dayKey%quotes.length)+quotes.length)%quotes.length];document.getElementById('dailyQuote').textContent='“'+quote[0]+'”';document.getElementById('quoteAuthor').textContent='— '+quote[1];
+/* Local scripted chatbot; no external AI calls */
+const chatbox=document.getElementById('chatbox');
+function addChat(text,who){const d=document.createElement('div');d.className='chatline'+(who==='user'?' user':'');d.textContent=text;chatbox.appendChild(d);chatbox.scrollTop=chatbox.scrollHeight}
+function botReply(q){const s=q.toLowerCase();if(/xin chào|hello|hi|chào/.test(s))return 'Xin chào bạn! Cảm ơn bạn đã ghé thăm góc nhỏ của Xuân Duy ♡';if(/duy|chủ trang|xuân/.test(s))return 'Đây là trang cá nhân của Xuân Duy, username @duy. Bạn có thể khám phá các mục trên Bio nhé!';if(/facebook|tiktok|instagram|youtube|discord|threads|telegram|mạng xã hội/.test(s))return 'Bạn tìm thấy các liên kết mạng xã hội trong mục “Kết nối với mình”. Lưu ý link hiện là trang chủ nền tảng.';if(/nhạc|music/.test(s))return 'Bạn có thể bật giai điệu ambient ở mục Music Player Mini.';if(/ảnh|album/.test(s))return 'Album hiện có ảnh minh họa mẫu. Chủ trang có thể thay bằng ảnh cá nhân trong mã nguồn.';if(/lệnh|terminal|command/.test(s))return 'Thử gõ help trong Terminal hoặc nhấn Ctrl + K để mở Command Palette.';if(/thời tiết/.test(s))return 'Mở mục Thời tiết và nhấn “Xem thời tiết”, sau đó cho phép trình duyệt truy cập vị trí nếu bạn muốn.';return 'Mình là chatbot mini chạy bằng kịch bản có sẵn nên chưa hiểu hết câu hỏi. Bạn thử hỏi về Duy, album, nhạc, mạng xã hội hoặc terminal nhé.'}
+document.getElementById('chatform').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('chatInput');const q=input.value.trim();if(!q)return;addChat(q,'user');input.value='';setTimeout(()=>addChat(botReply(q),'bot'),180)});
+/* Countdown target date is editable */
+function updateCountdown(){const val=document.getElementById('countdownDate').value;const target=new Date(val+'T00:00:00');let ms=target.getTime()-Date.now();if(!val||!Number.isFinite(ms)||ms<=0){document.getElementById('countdown').innerHTML='<div class="muted">Đã đến ngày mục tiêu hoặc hãy chọn ngày khác.</div>';return}const vals=[Math.floor(ms/86400000),Math.floor(ms/3600000)%24,Math.floor(ms/60000)%60,Math.floor(ms/1000)%60];const labels=['NGÀY','GIỜ','PHÚT','GIÂY'];document.getElementById('countdown').innerHTML=vals.map((v,i)=>'<div class="time-unit"><b>'+String(v).padStart(2,'0')+'</b><small>'+labels[i]+'</small></div>').join('')}
+document.getElementById('countdownDate').addEventListener('change',updateCountdown);updateCountdown();setInterval(updateCountdown,1000);
+/* A tiny original ambient sequence synthesized locally after user gesture */
+let audioCtx=null,musicTimer=null,musicStep=0,musicPlaying=false;const notes=[220,261.63,329.63,392,329.63,261.63,196,246.94];
+function playTone(freq,when,duration){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(.035,when+.08);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(when);osc.stop(when+duration+.03)}
+function musicTick(){if(!musicPlaying||!audioCtx)return;const t=audioCtx.currentTime;playTone(notes[musicStep%notes.length],t,1.8);if(musicStep%4===0)playTone(notes[(musicStep+2)%notes.length]/2,t,2.6);musicStep++}
+document.getElementById('musicToggle').addEventListener('click',async()=>{const btn=document.getElementById('musicToggle');try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();musicPlaying=!musicPlaying;if(musicPlaying){musicTick();musicTimer=setInterval(musicTick,1150);btn.textContent='Tạm dừng';document.getElementById('musicDisc').classList.add('playing');document.getElementById('musicStatus').textContent='Đang phát giai điệu ambient tổng hợp.'}else{clearInterval(musicTimer);btn.textContent='Phát nhạc';document.getElementById('musicDisc').classList.remove('playing');document.getElementById('musicStatus').textContent='Đã tạm dừng.'}}catch{document.getElementById('musicStatus').textContent='Trình duyệt không hỗ trợ phát âm thanh.'}});
+/* 3D profile tilt, disabled for touch/reduced-motion */
+const profileCard=document.querySelector('.profile');if(profileCard&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(pointer:fine)').matches){profileCard.addEventListener('pointermove',e=>{const r=profileCard.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;profileCard.style.transform='perspective(850px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)' });profileCard.addEventListener('pointerleave',()=>profileCard.style.transform='perspective(850px) rotateY(0) rotateX(0)')}
+/* Interactive starfield canvas */
+const canvas=document.getElementById('starfield'),ctx=canvas.getContext('2d');let stars=[],w=0,h=0,pointer={x:-1000,y:-1000};function resizeStars(){const dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(100,Math.floor(w*h/11000))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.3+.25,a:Math.random()*.55+.18,v:Math.random()*.18+.035}))}function drawStars(){ctx.clearRect(0,0,w,h);for(let i=0;i<stars.length;i++){const s=stars[i];s.y-=s.v;if(s.y<0){s.y=h;s.x=Math.random()*w}ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle='rgba(220,196,151,'+s.a+')';ctx.fill();const dx=s.x-pointer.x,dy=s.y-pointer.y,dist=Math.hypot(dx,dy);if(dist<115){ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(pointer.x,pointer.y);ctx.strokeStyle='rgba(205,180,135,'+((1-dist/115)*.16)+')';ctx.lineWidth=.6;ctx.stroke()}}requestAnimationFrame(drawStars)}addEventListener('resize',resizeStars);addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY},{passive:true});resizeStars();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(drawStars);
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
