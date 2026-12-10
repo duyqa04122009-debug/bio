@@ -62,6 +62,18 @@ body:before{opacity:.035;background-size:36px 36px}body:after{background:radial-
 #welcome{background:radial-gradient(circle at 50% 40%,#352b1d,#080808 68%)}.welcomeBox .mark{color:#d7bd91}
 @media(max-width:700px){.luxury-grid{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:1fr}.luxury-tile img{height:125px}}
 @media(max-width:420px){.luxury-grid{gap:8px}.luxury-tile img{height:110px}}
+
+/* DUYVERSE expansion */
+.duyverse{position:relative;overflow:hidden;border-color:#c8a97855;background:radial-gradient(ellipse at 50% 0%,#33281755,transparent 65%),rgba(19,18,16,.88)}
+.dv-kicker{font:10px Arial,sans-serif;letter-spacing:3px;color:#d5b77f}.dv-title{font-size:clamp(28px,5vw,44px);font-weight:400;margin:9px 0 7px;color:#f1e5cf}.dv-sub{font:12px/1.7 Arial,sans-serif;color:var(--muted);max-width:620px}
+.galaxy-map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.planet{min-height:145px;border:1px solid #c8a97844;border-radius:16px;background:linear-gradient(145deg,#ffffff0b,#ffffff02);color:#eee2ce;padding:15px 10px;cursor:pointer;text-align:center;transition:.25s}.planet:hover,.planet:focus-visible{transform:translateY(-4px);border-color:#d8bd8c;box-shadow:0 12px 28px #0008,0 0 22px #c8a97822;outline:none}
+.planet-orb{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:23px;background:radial-gradient(circle at 32% 28%,#f4e5c6,#9b7545 48%,#21180e 78%);box-shadow:0 0 24px #c8a97855,inset -8px -8px 15px #0008}.planet:nth-child(2) .planet-orb{background:radial-gradient(circle at 32% 28%,#e5d2bd,#8b6c58 48%,#201513 78%)}.planet:nth-child(3) .planet-orb{background:radial-gradient(circle at 32% 28%,#e5dfce,#827d70 48%,#171717 78%)}
+.planet b{display:block;font:12px Arial,sans-serif;letter-spacing:.5px}.planet small{display:block;margin-top:6px;font:10px Arial,sans-serif;color:var(--muted)}.dv-detail{margin-top:12px;min-height:58px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:#0005;color:#e7dcc9;font:12px/1.7 Arial,sans-serif}
+.dv-bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.vinyl-wrap{display:flex;align-items:center;gap:15px}.vinyl{width:88px;height:88px;flex:none;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#171512 0 4px,#2d2922 5px 6px);border:1px solid #c8a97888;box-shadow:0 0 25px #c8a97822}.vinyl:after{content:"DUY";width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e4d2ad,#99794b);color:#21190e;font:9px Arial,sans-serif}.vinyl.spinning{animation:spin 4s linear infinite}
+.xp-track{height:8px;border-radius:99px;background:#ffffff16;overflow:hidden;margin:10px 0}.xp-fill{height:100%;width:0;background:linear-gradient(90deg,#94744a,#e6d2aa);border-radius:99px;transition:width .4s}.xp-row{display:flex;justify-content:space-between;gap:8px;font:11px Arial,sans-serif;color:var(--muted)}.badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.badge-mini{border:1px solid #c8a97855;border-radius:99px;padding:6px 9px;color:#d9c49e;font:10px Arial,sans-serif}
+.mystery-answer{display:flex;gap:8px;margin-top:10px}.mystery-answer input{min-width:0;flex:1;background:#ffffff08;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--fg);outline:none}
+@media(max-width:650px){.galaxy-map{grid-template-columns:1fr 1fr}.dv-bottom{grid-template-columns:1fr}.planet{min-height:130px}}
+
 </style>
 </head>
 <body>
@@ -103,12 +115,28 @@ body:before{opacity:.035;background-size:36px 36px}body:after{background:radial-
 </div></section>
 <section class="card" id="quote"><div class="head"><h2>Một chút cảm hứng</h2><span class="count">QUOTE MỖI NGÀY</span></div><div class="quote-text" id="dailyQuote">“Sự tinh tế nằm trong những điều giản dị.”</div><div class="quote-author" id="quoteAuthor">— DAILY NOTE</div></section>
 <section class="card" id="chatbot"><div class="head"><h2>Trò chuyện cùng Duy</h2><span class="count">CHATBOT MINI</span></div><div class="chatbox" id="chatbox" aria-live="polite"><div class="chatline">Xin chào! Mình là trợ lý mini của trang Bio. Bạn có thể hỏi về Duy, mạng xã hội hoặc các mục trên website nhé.</div></div><form class="chatform" id="chatform"><input id="chatInput" maxlength="180" placeholder="Nhập tin nhắn..." autocomplete="off" aria-label="Tin nhắn cho chatbot"><button class="btn" type="submit">Gửi</button></form><p class="muted" style="margin:8px 0 0">Chatbot chạy cục bộ bằng câu trả lời định sẵn, không gửi tin nhắn đến máy chủ.</p></section>
+
+<section class="card duyverse" id="duyverse">
+<div class="dv-kicker">WELCOME TO MY DIGITAL UNIVERSE</div><h2 class="dv-title">DUYVERSE <span style="color:#c8a978">✧</span></h2>
+<p class="dv-sub">Một vũ trụ nhỏ của Xuân Duy. Chạm vào từng hành tinh, khám phá bí mật và tích lũy điểm kinh nghiệm để mở khóa huy hiệu.</p>
+<div class="galaxy-map">
+<button class="planet" data-planet="story"><span class="planet-orb">✦</span><b>MY STORY</b><small>Hành trình của Duy</small></button>
+<button class="planet" data-planet="dreams"><span class="planet-orb">☾</span><b>MY DREAMS</b><small>Ước mơ & mục tiêu</small></button>
+<button class="planet" data-planet="memories"><span class="planet-orb">♡</span><b>MEMORIES</b><small>Những điều đáng nhớ</small></button>
+</div>
+<div class="dv-detail" id="planetDetail" aria-live="polite">Chọn một hành tinh để bắt đầu chuyến khám phá.</div>
+<div class="dv-bottom">
+<div class="feature-panel"><h3>VINYL MUSIC ROOM</h3><div class="vinyl-wrap"><div class="vinyl" id="vinylDisc"></div><div><b style="font:13px Arial,sans-serif">Midnight in Gold</b><p class="muted">Nhạc ambient được tạo trực tiếp trong trình duyệt.</p><button class="btn ghost" id="vinylPlay">Phát / Tạm dừng</button></div></div></div>
+<div class="feature-panel"><h3>PROFILE LEVEL</h3><div class="xp-row"><b id="levelName" style="color:#e8d7b8">LEVEL 1 · NEW EXPLORER</b><span id="xpCount">0 XP</span></div><div class="xp-track"><div class="xp-fill" id="xpFill"></div></div><div class="xp-row"><span id="xpHint">Khám phá để nhận XP</span><span id="xpNext">100 XP tới cấp 2</span></div><div class="badges" id="badgeShelf"><span class="badge-mini">✧ Chưa có huy hiệu</span></div></div>
+</div>
+<div class="feature-panel" style="margin-top:12px"><h3>MYSTERY ROOM · CÂU ĐỐ BÍ ẨN</h3><div style="font-size:17px;line-height:1.5">“Ban đêm tôi xuất hiện, lấp lánh trên cao. Ban ngày tôi thường khó nhìn thấy. Tôi là gì?”</div><form class="mystery-answer" id="mysteryForm"><input id="mysteryInput" maxlength="50" placeholder="Nhập câu trả lời..." autocomplete="off"><button class="btn" type="submit">Mở khóa</button></form><p class="muted" id="mysteryStatus" aria-live="polite" style="margin:9px 0 0">Giải đúng câu đố để nhận huy hiệu Mystery Solver.</p></div>
+</section>
 <footer>THIẾT KẾ DÀNH RIÊNG CHO XUÂN DUY · © <span id="year"></span></footer>
 </main>
 <script>
 
 /* Luxury interactions */
-const paletteItems=[['Đầu trang','#top'],['Mạng xã hội','#social'],['Album ảnh','#album'],['Terminal','#terminal'],['Music Player','#music'],['Quote mỗi ngày','#quote'],['Chatbot Duy','#chatbot'],['Đồng hồ đếm ngược','#countdownSection'],['Mã QR','#qrSection']];
+const paletteItems=[['DUYVERSE','#duyverse'],['Đầu trang','#top'],['Mạng xã hội','#social'],['Album ảnh','#album'],['Terminal','#terminal'],['Music Player','#music'],['Quote mỗi ngày','#quote'],['Chatbot Duy','#chatbot'],['Đồng hồ đếm ngược','#countdownSection'],['Mã QR','#qrSection']];
 function openPalette(){const p=document.getElementById('palette');p.classList.add('open');const i=document.getElementById('paletteSearch');i.value='';renderPalette('');i.focus()}
 function closePalette(){document.getElementById('palette').classList.remove('open')}
 function renderPalette(q){const list=document.getElementById('paletteList');list.replaceChildren();paletteItems.filter(x=>x[0].toLowerCase().includes(q.toLowerCase())).forEach(([name,selector])=>{const b=document.createElement('button');b.textContent='↗  '+name;b.onclick=()=>{closePalette();document.querySelector(selector)?.scrollIntoView({behavior:'smooth',block:'start'})};list.appendChild(b)})}
@@ -157,6 +185,21 @@ $('heartBtn').onclick=()=>spawnHearts(5);document.addEventListener('keydown',e=>
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!reduced){let lastParticle=0;function particleLoop(t){if(t-lastParticle>420){lastParticle=t;const p=document.createElement('i');p.className='particle';p.style.left=Math.random()*100+'vw';p.style.bottom='-8px';p.style.setProperty('--drift',(Math.random()*100-50)+'px');p.style.animationDuration=(7+Math.random()*7)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),15000)}requestAnimationFrame(particleLoop)}requestAnimationFrame(particleLoop)}
 document.addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')},{passive:true});
 try{const key='duyBioLocalVisits';const visits=Number(localStorage.getItem(key)||0)+1;localStorage.setItem(key,String(visits));$('visitCount').textContent=visits.toLocaleString('vi-VN')}catch{$('visitCount').textContent='—'}
+
+/* DUYVERSE: local-only exploration, progress and mystery */
+(()=>{
+ const key='duyverseProgress_v1';let state={xp:0,visited:[],solved:false};
+ try{state={...state,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}};
+ const render=()=>{const level=Math.floor(state.xp/100)+1,progress=state.xp%100;document.getElementById('xpCount').textContent=state.xp+' XP';document.getElementById('levelName').textContent='LEVEL '+level+' · '+(level===1?'NEW EXPLORER':level===2?'STAR SEEKER':'UNIVERSE KEEPER');document.getElementById('xpFill').style.width=progress+'%';document.getElementById('xpHint').textContent=progress+'/100 XP';document.getElementById('xpNext').textContent=(100-progress)+' XP tới cấp '+(level+1);const b=[];if(state.visited.length>=1)b.push('✦ First Contact');if(state.visited.length>=3)b.push('☾ Galaxy Explorer');if(state.solved)b.push('♛ Mystery Solver');document.getElementById('badgeShelf').innerHTML=b.length?b.map(x=>'<span class="badge-mini">'+x+'</span>').join(''):'<span class="badge-mini">✧ Chưa có huy hiệu</span>'};
+ const planets={story:'Mỗi hành trình bắt đầu từ những điều giản dị. Đây là nơi Duy lưu lại câu chuyện, dấu mốc và những điều đang học hỏi.',dreams:'Một góc dành cho những mục tiêu phía trước: học hỏi điều mới, sáng tạo và từng bước biến ý tưởng thành hiện thực.',memories:'Những khoảnh khắc nhỏ cũng có thể trở thành kỷ niệm lớn. Album ảnh bên trên là nơi bắt đầu của hành tinh này.'};
+ document.querySelectorAll('[data-planet]').forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.planet;document.getElementById('planetDetail').textContent=planets[id];if(!state.visited.includes(id)){state.visited.push(id);state.xp+=25;save();render()}}));
+ document.getElementById('vinylPlay').addEventListener('click',()=>document.getElementById('musicToggle').click());
+ document.getElementById('musicToggle').addEventListener('click',()=>setTimeout(()=>document.getElementById('vinylDisc').classList.toggle('spinning',document.getElementById('musicDisc').classList.contains('playing')),80));
+ document.getElementById('mysteryForm').addEventListener('submit',e=>{e.preventDefault();const answer=document.getElementById('mysteryInput').value.trim().toLowerCase();if(['sao','ngôi sao','những ngôi sao'].includes(answer)){if(!state.solved){state.solved=true;state.xp+=50;save();render()}document.getElementById('mysteryStatus').textContent='✨ Chính xác! Bí mật đã được mở khóa. Bạn nhận huy hiệu Mystery Solver +50 XP.'}else document.getElementById('mysteryStatus').textContent='Chưa đúng rồi. Gợi ý: chúng lấp lánh trên bầu trời đêm.'});
+ render();
+})();
+
 </script>
 </body>
 </html>
