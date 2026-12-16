@@ -1,4 +1,4 @@
-name: Deploy SAKURAVERSE to GitHub Pages
+name: Deploy personal bio to GitHub Pages
 on:
   push:
     branches: [main, master]

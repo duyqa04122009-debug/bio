@@ -1,35 +1,26 @@
-# mèo béo ✦ SAKURAVERSE
+# Duy Hoàng — Bio cá nhân
 
-Website BIO phong cách anime fantasy, kết hợp cinematic intro, Digital Diary, Music Room, thế giới tương tác, thành tựu và mini game.
-
-## Chạy thử
-Đây là website tĩnh, không cần cài Node.js:
-- Mở `index.html` trực tiếp trong trình duyệt; hoặc
-- Dùng VS Code Live Server để chạy cục bộ.
-
-## Đăng lên GitHub Pages
-Repository có workflow tại `.github/workflows/pages.yml`. Sau khi push lên nhánh mặc định:
-1. Mở **Settings → Pages**.
-2. Trong **Build and deployment → Source**, chọn **GitHub Actions**.
-3. Mở tab **Actions**, chờ workflow **Deploy SAKURAVERSE to GitHub Pages** chạy xong.
-4. Link website sẽ có dạng `https://<username>.github.io/<repository>/`.
-
-## Cá nhân hóa trước khi công khai
-- Sửa tên, mô tả, sở thích trong `index.html`.
-- Thay các URL mạng xã hội mẫu ở mục **Find me around the internet** bằng link thật.
-- Có thể thay lời giới thiệu và nội dung hồ sơ để đúng với bạn.
+Trang bio cá nhân một trang bằng tiếng Việt, phong cách tối hiện đại với chiều sâu 3D/parallax; tương thích thiết bị di động và máy tính.
 
 ## Tính năng
-- Cinematic intro có Enter Universe và ghi nhớ trạng thái đã xem.
-- Nhân vật anime tóc trắng, mắt tím được minh họa bằng CSS và phản hồi vị trí con trỏ.
-- Điều hướng Home, Profile, Diary, 3D World, Music, Achievements, Mini Game.
-- Thế giới canvas có thể kéo xoay và cuộn để zoom.
-- Nhật ký thêm/xóa và lưu cục bộ bằng localStorage.
-- Music player phát file audio người dùng chọn từ thiết bị.
-- Dark/Light mode, 4 màu giao diện, particle và tuyết.
-- QR code theo URL hiện tại.
-- Thành tựu mở khóa theo thao tác và mini game thu thập sao.
-- Responsive cho điện thoại và máy tính.
 
-## Lưu ý quyền riêng tư
-Nhật ký, cài đặt, điểm game và thành tựu được lưu trong trình duyệt của từng thiết bị; không có tài khoản hay đồng bộ đám mây. Không ghi thông tin nhạy cảm vào nhật ký trên thiết bị dùng chung. QR code cần kết nối tới dịch vụ bên ngoài để tạo ảnh. Các link mạng xã hội đang là mẫu và cần được thay thế trước khi chia sẻ rộng rãi.
+- Giới thiệu, kỹ năng, dự án nổi bật và liên hệ.
+- Hiệu ứng 3D theo vị trí con trỏ; tôn trọng `prefers-reduced-motion`.
+- Navigation responsive, liên kết email/mạng xã hội và dự án mẫu.
+- Website tĩnh, không yêu cầu backend hoặc cơ sở dữ liệu.
+
+## Chạy thử
+
+Mở `index.html` trong trình duyệt hoặc chạy một HTTP server tĩnh:
+
+```bash
+python3 -m http.server 8000
+```
+
+## GitHub Pages
+
+Workflow tại `.github/workflows/pages.yml` triển khai nội dung thư mục gốc khi có commit lên `main` hoặc `master`. Sau khi workflow thành công, trang thường có URL `https://duyqa04122009-debug.github.io/bio/`.
+
+## Cá nhân hóa
+
+Trước khi chia sẻ, hãy thay email `hello@example.com`, các URL mạng xã hội/dự án mẫu, mô tả, kỹ năng, số liệu và nội dung portfolio trong `index.html`. Nội dung dự án hiện chỉ là dữ liệu minh họa, không phải thông tin xác nhận về chủ repository.
