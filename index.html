@@ -70,6 +70,23 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
+// Gắn nút vào vũ trụ ngay khi script bắt đầu để intro vẫn hoạt động
+// kể cả khi một tính năng phụ phía dưới gặp lỗi trên trình duyệt di động.
+function leaveIntro(){
+  const intro=document.getElementById('intro');
+  if(intro) intro.classList.add('hide');
+  try{
+    const saved=JSON.parse(localStorage.getItem('meoBeoSakuraverse_v1')||'{}');
+    saved.introSeen=true;
+    localStorage.setItem('meoBeoSakuraverse_v1',JSON.stringify(saved));
+  }catch(e){}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const enter=document.getElementById('enter');
+  const skip=document.getElementById('skip');
+  if(enter) enter.addEventListener('click',leaveIntro);
+  if(skip) skip.addEventListener('click',leaveIntro);
+});
 const KEY='meoBeoSakuraverse_v1';
 const defaults={theme:'dark',accent:'violet',effects:true,snow:false,diary:[],achievements:[],score:0,introSeen:false};
 let state={...defaults};try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
@@ -97,7 +114,7 @@ function renderBadges(){const host=$('badges');host.replaceChildren();badgeData.
 let score=Number(state.score)||0;$('score').textContent=score;
 $('star').onclick=()=>{score++;state.score=score;persist();$('score').textContent=score;if(score>=10)unlock('star')};
 $('resetGame').onclick=()=>{score=0;state.score=0;persist();$('score').textContent='0'};
-$('enter').onclick=$('skip').onclick=()=>{ $('intro').classList.add('hide');state.introSeen=true;persist();unlock('first')};
+$('enter').onclick=$('skip').onclick=()=>{ leaveIntro();state.introSeen=true;persist();unlock('first')};
 if(state.introSeen)$('intro').classList.add('hide');
 $('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Đã sao chép liên kết BIO!')}catch{prompt('Sao chép liên kết:',location.href)}};
 $('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(location.href);
