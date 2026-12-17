@@ -1,34 +1,40 @@
-# Duy Hoàng — Bio cá nhân
+# Duy Hoàng — Ultra Glass BIO
 
-Trang bio cá nhân một trang bằng tiếng Việt, phong cách tối hiện đại với chiều sâu 3D/parallax; tương thích thiết bị di động và máy tính.
-
-## Tính năng
-
-- Giới thiệu, kỹ năng, dự án nổi bật và liên hệ.
-- Hiệu ứng 3D theo vị trí con trỏ; tôn trọng `prefers-reduced-motion`.
-- Navigation responsive, liên kết email/mạng xã hội và dự án mẫu.
-- Website tĩnh, không yêu cầu backend hoặc cơ sở dữ liệu.
+Trang BIO cá nhân dạng static website, thiết kế Ultra Glassmorphism với avatar 3D, particle background, social links, gallery tương tác, music visualizer, QR profile và Easter Egg.
 
 ## Chạy thử
 
-Mở `index.html` trong trình duyệt hoặc chạy một HTTP server tĩnh:
+Mở `index.html` hoặc chạy server tĩnh:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-## GitHub Pages
-
-Workflow tại `.github/workflows/pages.yml` triển khai nội dung thư mục gốc khi có commit lên `main` hoặc `master`. Sau khi workflow thành công, trang thường có URL `https://duyqa04122009-debug.github.io/bio/`.
-
 ## Cá nhân hóa
 
-Trước khi chia sẻ, hãy thay email `hello@example.com`, các URL mạng xã hội/dự án mẫu, mô tả, kỹ năng, số liệu và nội dung portfolio trong `index.html`. Nội dung dự án hiện chỉ là dữ liệu minh họa, không phải thông tin xác nhận về chủ repository.
+Chỉnh `profile.js` để thay:
+- Tên, username, lời giới thiệu và avatar.
+- Link mạng xã hội (để trống link nào thì link đó tự ẩn).
+- Email liên hệ.
 
-### Đổi liên kết/email trên GitHub
+Chỉ có GitHub được điền sẵn vì đây là liên kết repository đã biết. Hãy thêm các liên kết cá nhân còn lại trước khi chia sẻ.
 
-Mở `profile.js` trong repository và nhấn biểu tượng **Edit**. Sửa `email` và các URL trong `socials` (LinkedIn, Instagram, GitHub), sau đó nhấn **Commit changes**. Các URL được dùng tự động ở phần liên hệ; không cần tìm sửa nhiều chỗ trong HTML.
+## Tính năng
 
-### Hiệu ứng 3D
+- Giao diện kính mờ, responsive và hỗ trợ prefers-reduced-motion.
+- Avatar có hiệu ứng 3D, Three.js crystal scene và particle background.
+- Social cards tự sinh từ các link trong profile.js.
+- Gallery 3D có modal xem chi tiết.
+- Music visualizer: chọn file âm thanh từ thiết bị; file không được tải lên máy chủ.
+- Sound effects tùy chọn, mặc định tắt.
+- QR code được tạo từ URL hiện tại và có thể tải PNG.
+- Easter Egg mở bằng cách nhấn biểu tượng ngôi sao bí mật 5 lần.
+- Sao chép và chia sẻ liên kết BIO.
 
-Quả cầu kim loại/iridescent được dựng bằng Three.js/WebGL với texture hạt khoáng tạo ngay trong trình duyệt, ánh sáng nhiều màu, vòng quỹ đạo và parallax chuột. Three.js tải từ CDN; nếu WebGL/CDN không dùng được, quả cầu CSS dự phòng vẫn hiển thị. Chuyển động tôn trọng `prefers-reduced-motion`.
+## Lưu ý
+
+Three.js và QRCode.js được tải từ CDN nên cần Internet để dùng các phần tương ứng. Các tính năng còn lại chạy trực tiếp trên trình duyệt. Visitor counter hoặc thống kê click thật cần backend, không giả lập số liệu.
+
+## GitHub Pages
+
+Repository có workflow triển khai Pages. Sau khi commit lên nhánh chính, kiểm tra tab Actions và Settings → Pages. GitHub Pages có thể mất vài phút để cập nhật. Xem [hướng dẫn GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
