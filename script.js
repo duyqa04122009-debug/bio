@@ -33,7 +33,7 @@
     }, { passive: true });
   }
 
-  const candidates = document.querySelectorAll('.intro,.skills,.projects,.contact,.project-card');
+  const candidates = document.querySelectorAll('.reveal');
   if (!reduced && !screenshot && 'IntersectionObserver' in window) {
     candidates.forEach(element => element.classList.add('reveal'));
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
