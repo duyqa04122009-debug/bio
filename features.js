@@ -71,33 +71,45 @@
     card.addEventListener('pointerleave',()=>{card.style.transform='';});
   });
 
-  // Audio file is local to the visitor's browser; nothing is uploaded.
-  const fileInput=$('#audio-file'), play=$('#play-audio'), trackName=$('#track-name'), trackState=$('#track-state');
-  const audio=new Audio(); audio.preload='metadata'; let audioContext=null, analyser=null, source=null, audioData=null, audioFrame=0, objectUrl=null;
-  const visual=$('#visualizer'), vctx=visual.getContext('2d');
+  // One owner-provided track: visitors can only play or pause it.
+  const play=$('#play-audio'),trackName=$('#track-name'),trackState=$('#track-state');
+  const audio=new Audio(); audio.preload='metadata'; audio.loop=false;
+  let audioContext=null,analyser=null,source=null,audioData=null,audioFrame=0;
+  const visual=$('#visualizer'),vctx=visual.getContext('2d');
+  if(profile.music){
+    audio.src=profile.music;
+    trackName.textContent=profile.musicTitle||'Moonlight soundtrack';
+    trackState.textContent='READY TO PLAY';
+    play.disabled=false;
+    audio.load();
+  } else {
+    trackName.textContent='Chưa thêm file nhạc';
+    trackState.textContent='ADD MUSIC IN profile.js';
+  }
+  audio.addEventListener('error',()=>{
+    play.disabled=true;
+    trackState.textContent='MISSING MUSIC FILE';
+    trackName.textContent='Hãy thêm public/music.mp3';
+  });
   function resizeVisual(){const r=visual.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);visual.width=Math.max(1,Math.round(r.width*d));visual.height=Math.max(1,Math.round(r.height*d));vctx.setTransform(d,0,0,d,0,0);}
   function drawVisualizer(){
     const r=visual.getBoundingClientRect(),w=r.width,h=r.height;vctx.clearRect(0,0,w,h);
     const bars=48,gap=3,bw=(w-(bars-1)*gap)/bars;
-    for(let i=0;i<bars;i++){let value=audioData&&audioData.length?audioData[Math.floor(i*audioData.length/bars)]/255:0.08+Math.abs(Math.sin(i*.37+performance.now()*.0006))*.08;const bh=Math.max(3,value*h*.76);const grad=vctx.createLinearGradient(0,h/2-bh/2,0,h/2+bh/2);grad.addColorStop(0,'rgba(141,234,255,.9)');grad.addColorStop(1,'rgba(185,154,255,.25)');vctx.fillStyle=grad;vctx.beginPath();vctx.fillRect(i*(bw+gap),h/2-bh/2,bw,bh);}
+    for(let i=0;i<bars;i++){let value=audioData&&audioData.length?audioData[Math.floor(i*audioData.length/bars)]/255:0.07+Math.abs(Math.sin(i*.37+performance.now()*.0006))*.08;const bh=Math.max(3,value*h*.76);const grad=vctx.createLinearGradient(0,h/2-bh/2,0,h/2+bh/2);grad.addColorStop(0,'rgba(220,205,255,.95)');grad.addColorStop(1,'rgba(170,220,255,.3)');vctx.fillStyle=grad;vctx.fillRect(i*(bw+gap),h/2-bh/2,bw,bh);}
     audioFrame=requestAnimationFrame(drawVisualizer);
   }
-  resizeVisual(); drawVisualizer(); addEventListener('resize',resizeVisual,{passive:true});
-  fileInput.addEventListener('change',()=>{
-    const file=fileInput.files&&fileInput.files[0];if(!file)return;
-    if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(file);audio.src=objectUrl;
-    trackName.textContent=file.name;trackState.textContent='READY TO PLAY';play.disabled=false;play.textContent='▶';toast('Đã tải nhạc vào trình phát trên thiết bị.');
-  });
+  resizeVisual();drawVisualizer();addEventListener('resize',resizeVisual,{passive:true});
   async function startAudio(){
     try{
       if(!audioContext){audioContext=new(window.AudioContext||window.webkitAudioContext)();analyser=audioContext.createAnalyser();analyser.fftSize=128;source=audioContext.createMediaElementSource(audio);source.connect(analyser);analyser.connect(audioContext.destination);audioData=new Uint8Array(analyser.frequencyBinCount);}
       if(audioContext.state==='suspended')await audioContext.resume();
       await audio.play();play.textContent='Ⅱ';trackState.textContent='NOW PLAYING';play.setAttribute('aria-label','Tạm dừng nhạc');
       const sample=()=>{if(!analyser||audio.paused)return;analyser.getByteFrequencyData(audioData);requestAnimationFrame(sample);};sample();
-    }catch(e){toast('Không phát được file này. Hãy thử một file âm thanh khác.');}
+    }catch(e){toast('Chưa tìm thấy file nhạc. Hãy thêm public/music.mp3 vào repository.');}
   }
-  play.addEventListener('click',()=>{if(!audio.src)return;if(audio.paused)startAudio();else{audio.pause();play.textContent='▶';trackState.textContent='PAUSED';}});
-  audio.addEventListener('ended',()=>{play.textContent='▶';trackState.textContent='FINISHED';});
+  play.addEventListener('click',()=>{if(!audio.src)return;if(audio.paused)startAudio();else{audio.pause();play.textContent='▶';trackState.textContent='PAUSED';play.setAttribute('aria-label','Phát nhạc');}});
+  audio.addEventListener('ended',()=>{play.textContent='▶';trackState.textContent='FINISHED';play.setAttribute('aria-label','Phát nhạc');});
+  audio.addEventListener('pause',()=>{if(audio.ended)return;play.textContent='▶';trackState.textContent='PAUSED';play.setAttribute('aria-label','Phát nhạc');});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&!audio.paused)audio.pause();});
 
   // Optional synthesized UI sound effects. Disabled until the visitor opts in.
