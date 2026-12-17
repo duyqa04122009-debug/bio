@@ -79,7 +79,7 @@
   function drawVisualizer(){
     const r=visual.getBoundingClientRect(),w=r.width,h=r.height;vctx.clearRect(0,0,w,h);
     const bars=48,gap=3,bw=(w-(bars-1)*gap)/bars;
-    for(let i=0;i<bars;i++){let value=audioData&&audioData.length?audioData[Math.floor(i*audioData.length/bars)]/255:0.08+Math.abs(Math.sin(i*.37+performance.now()*.0006))*.08;const bh=Math.max(3,value*h*.76);const grad=vctx.createLinearGradient(0,h/2-bh/2,0,h/2+bh/2);grad.addColorStop(0,'rgba(141,234,255,.9)');grad.addColorStop(1,'rgba(185,154,255,.25)');vctx.fillStyle=grad;vctx.beginPath();vctx.roundRect(i*(bw+gap),h/2-bh/2,bw,bh,4);vctx.fill();}
+    for(let i=0;i<bars;i++){let value=audioData&&audioData.length?audioData[Math.floor(i*audioData.length/bars)]/255:0.08+Math.abs(Math.sin(i*.37+performance.now()*.0006))*.08;const bh=Math.max(3,value*h*.76);const grad=vctx.createLinearGradient(0,h/2-bh/2,0,h/2+bh/2);grad.addColorStop(0,'rgba(141,234,255,.9)');grad.addColorStop(1,'rgba(185,154,255,.25)');vctx.fillStyle=grad;vctx.beginPath();vctx.fillRect(i*(bw+gap),h/2-bh/2,bw,bh);}
     audioFrame=requestAnimationFrame(drawVisualizer);
   }
   resizeVisual(); drawVisualizer(); addEventListener('resize',resizeVisual,{passive:true});
