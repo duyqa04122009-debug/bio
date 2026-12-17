@@ -2,15 +2,16 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#080914"><meta name="description" content="Không gian cá nhân của Duy Hoàng — kết nối, khám phá và sáng tạo.">
-  <meta property="og:title" content="Duy Hoàng — Digital Space"><meta property="og:description" content="Một góc nhỏ trên Internet của Duy Hoàng.">
+  <meta name="theme-color" content="#28213f"><meta name="description" content="Moonlight Pastel — một góc nhỏ dịu dàng dưới bầu trời đầy sao của Duy Hoàng.">
+  <meta property="og:title" content="Moonlight Pastel — Duy Hoàng"><meta property="og:description" content="A little place full of stars, music and memories.">
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
-  <title>Duy Hoàng — Digital Space</title>
+  <title>Moonlight Pastel — Duy Hoàng</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="starfield" aria-hidden="true"></div>
   <div class="noise" aria-hidden="true"></div><canvas id="particles" aria-hidden="true"></canvas>
   <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
   <header class="topbar glass">
@@ -44,35 +45,35 @@
       <div class="hero-bottom"><span>WELCOME TO MY CORNER</span><span class="scroll-hint"><i></i> SCROLL TO EXPLORE</span><span>© <span id="year"></span></span></div>
     </section>
 
-    <section class="connect-section section-block" id="connect">
+    <section class="connect-section section-block reveal" id="connect">
       <div class="section-heading"><div><span class="section-index">01 / CONNECT</span><h2>Tìm thấy mình<br><span class="muted">ở những nơi này.</span></h2></div><p>Chọn nền tảng bạn thích<br>và gửi mình một lời chào nhé.</p></div>
       <div class="social-grid" id="social-grid" aria-live="polite"></div>
     </section>
 
-    <section class="gallery-section section-block" id="gallery">
+    <section class="gallery-section section-block reveal" id="gallery">
       <div class="section-heading"><div><span class="section-index">02 / LITTLE UNIVERSE</span><h2>Những ô cửa<br><span class="muted">đến thế giới của mình.</span></h2></div><p>Một vài khung hình trang trí.<br>Bạn có thể thay bằng ảnh của mình.</p></div>
       <div class="gallery-grid">
-        <button class="gallery-card gallery-one tilt-card" data-gallery="01" aria-label="Mở khung hình 01"><span class="gallery-number">01 / DREAM</span><span class="gallery-art art-crystal"><i></i><b></b></span><span class="gallery-caption">DREAM IN COLOR <small>✦ OPEN VIEW</small></span></button>
-        <button class="gallery-card gallery-two tilt-card" data-gallery="02" aria-label="Mở khung hình 02"><span class="gallery-number">02 / CREATE</span><span class="gallery-art art-rings"><i></i><b></b><em></em></span><span class="gallery-caption">MAKE IT REAL <small>✦ OPEN VIEW</small></span></button>
-        <button class="gallery-card gallery-three tilt-card" data-gallery="03" aria-label="Mở khung hình 03"><span class="gallery-number">03 / EXPLORE</span><span class="gallery-art art-moon"><i></i><b></b></span><span class="gallery-caption">STAY CURIOUS <small>✦ OPEN VIEW</small></span></button>
+        <button class="gallery-card gallery-one" data-gallery="01" aria-label="Mở khung hình 01"><span class="gallery-number">01 / DREAM</span><span class="gallery-art art-crystal"><i></i><b></b></span><span class="gallery-caption">DREAM IN COLOR <small>✦ OPEN VIEW</small></span></button>
+        <button class="gallery-card gallery-two" data-gallery="02" aria-label="Mở khung hình 02"><span class="gallery-number">02 / CREATE</span><span class="gallery-art art-rings"><i></i><b></b><em></em></span><span class="gallery-caption">MAKE IT REAL <small>✦ OPEN VIEW</small></span></button>
+        <button class="gallery-card gallery-three" data-gallery="03" aria-label="Mở khung hình 03"><span class="gallery-number">03 / EXPLORE</span><span class="gallery-art art-moon"><i></i><b></b></span><span class="gallery-caption">STAY CURIOUS <small>✦ OPEN VIEW</small></span></button>
       </div>
     </section>
 
-    <section class="sound-section section-block" id="sound">
+    <section class="sound-section section-block reveal" id="sound">
       <div class="sound-card glass">
-        <div class="sound-copy"><span class="section-index">03 / SOUND ROOM</span><h2>Chạm vào<br><span class="muted">giai điệu.</span></h2><p>Chọn một file nhạc từ thiết bị để bật visualizer. Âm thanh chỉ phát khi bạn chủ động nhấn play.</p>
-          <div class="audio-controls"><label class="button button-glass upload-btn" for="audio-file">＋ Chọn file nhạc</label><input id="audio-file" type="file" accept="audio/*" hidden><button class="play-btn" id="play-audio" disabled aria-label="Phát nhạc">▶</button><button class="icon-btn sound-toggle" id="sound-toggle" aria-label="Bật hiệu ứng âm thanh" aria-pressed="false">♪</button></div>
-          <div class="track-info"><strong id="track-name">Chưa có bản nhạc</strong><span id="track-state">CHOOSE YOUR SOUND</span></div>
+        <div class="sound-copy"><span class="section-index">03 / SOUND ROOM</span><h2>Chạm vào<br><span class="muted">giai điệu.</span></h2><p>Giai điệu do chủ website thêm vào. Khách ghé thăm chỉ có thể Play hoặc Pause, không thể đổi bài hát.</p>
+          <div class="audio-controls"><button class="play-btn" id="play-audio" disabled aria-label="Phát nhạc">▶</button><span class="player-hint">PLAY / PAUSE</span><button class="icon-btn sound-toggle" id="sound-toggle" aria-label="Bật hiệu ứng âm thanh" aria-pressed="false">♪</button></div>
+          <div class="track-info"><strong id="track-name">Moonlight soundtrack</strong><span id="track-state">WAITING FOR MUSIC FILE</span></div>
         </div>
         <div class="visualizer-wrap"><canvas id="visualizer" aria-label="Music visualizer"></canvas><div class="visualizer-orb"></div><span class="visualizer-label">LIVE AUDIO REACTOR</span></div>
       </div>
     </section>
 
-    <section class="qr-section section-block">
+    <section class="qr-section section-block reveal">
       <div class="qr-card glass"><div><span class="section-index">04 / TAKE ME WITH YOU</span><h2>Chia sẻ góc nhỏ<br><span class="muted">này nhé.</span></h2><p>Quét mã QR hoặc sao chép đường dẫn để gửi trang BIO cho bạn bè.</p><div class="qr-actions"><button class="button button-primary" id="open-qr">Hiện mã QR <span>▦</span></button><button class="button button-glass" id="share-page">Chia sẻ trang <span>↗</span></button></div></div><div class="qr-preview" id="qr-preview"><div class="qr-placeholder">D<span>·</span></div><small>SCAN TO CONNECT</small></div></div>
     </section>
 
-    <section class="contact-section section-block">
+    <section class="contact-section section-block reveal">
       <div class="contact-card glass"><span class="section-index">05 / THE NEXT HELLO</span><h2>Internet rộng lắm.<br><span class="gradient-text">Mình kết nối nhé?</span></h2><p>Cảm ơn bạn đã ghé qua. Chúc bạn có một ngày thật nhiều điều thú vị.</p><a class="button button-primary" id="github-contact" href="https://github.com/duyqa04122009-debug" target="_blank" rel="noopener noreferrer">Ghé GitHub của mình <span>↗</span></a><button class="secret-trigger" id="secret-trigger" aria-label="Một điều bí mật">✧</button><div class="contact-glow"></div></div>
     </section>
   </main>
